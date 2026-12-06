@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<search>
+  <entry>
+    <title>你好，世界</title>
+    <url>/2026/12/06/hello-world/</url>
+    <content><![CDATA[<p>这是博客的第一篇文章。主题已经跑起来了，剩下的就是慢慢往里填东西。</p>
+<h2 id="写一篇新文章"><a href="#写一篇新文章" class="headerlink" title="写一篇新文章"></a>写一篇新文章</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">hexo new <span class="string">&quot;文章标题&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>文章会生成在 <code>source/_posts/</code> 目录下，用 Markdown 写就行。</p>
+<h2 id="本地预览"><a href="#本地预览" class="headerlink" title="本地预览"></a>本地预览</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">hexo server</span><br></pre></td></tr></table></figure>
+
+<p>默认地址是 <a href="http://localhost:4000/">http://localhost:4000</a>，改完保存刷新即可，不用重新构建。</p>
+<h2 id="生成静态文件"><a href="#生成静态文件" class="headerlink" title="生成静态文件"></a>生成静态文件</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">hexo generate</span><br></pre></td></tr></table></figure>
+
+<p>生成结果在 <code>public/</code> 目录，把这个目录丢到任意静态托管上就能访问了。</p>
+<div class="note info flat"><p>这篇文章本身也是模板：可以直接改标题和内容，也可以删掉换成你自己的第一篇文章。</p>
+</div>
+
+<h2 id="主题常用标签"><a href="#主题常用标签" class="headerlink" title="主题常用标签"></a>主题常用标签</h2><p><strong>提示块</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">&#123;% note warning flat %&#125;</span><br><span class="line">这是一条提醒</span><br><span class="line">&#123;% endnote %&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>文字标签</strong>：<mark class="hl-label blue">重点</mark>  <mark class="hl-label pink">新</mark> </p>
+<p><strong>按钮</strong>：<a class="btn-beautify outline" href="https://hexo.io/" 
+  title="Hexo 文档"><i class="fas fa-book"></i><span>Hexo 文档</span></a></p>
+<p><strong>折叠内容</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">&#123;% hideToggle 点开看看 %&#125;</span><br><span class="line">里面可以放比较长的内容。</span><br><span class="line">&#123;% endhideToggle %&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="待办"><a href="#待办" class="headerlink" title="待办"></a>待办</h2><ul>
+<li><input checked="" disabled="" type="checkbox"> 搭好 Hexo</li>
+<li><input checked="" disabled="" type="checkbox"> 换上 bcxm 主题</li>
+<li><input disabled="" type="checkbox"> 改掉站点标题、头像和社交链接</li>
+<li><input disabled="" type="checkbox"> 写第一篇真正想写的文章</li>
+</ul>
+]]></content>
+      <categories>
+        <category>随笔</category>
+      </categories>
+      <tags>
+        <tag>开始</tag>
+        <tag>Hexo</tag>
+      </tags>
+  </entry>
+</search>
