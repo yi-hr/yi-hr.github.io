@@ -25,6 +25,11 @@
 <p><strong>折叠内容</strong></p>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">&#123;% hideToggle 点开看看 %&#125;</span><br><span class="line">里面可以放比较长的内容。</span><br><span class="line">&#123;% endhideToggle %&#125;</span><br></pre></td></tr></table></figure>
 
+<h2 id="关联独立-HTML-页面"><a href="#关联独立-HTML-页面" class="headerlink" title="关联独立 HTML 页面"></a>关联独立 HTML 页面</h2><p><code>source/html/</code> 下的文件会原样复制到站点，可以用 <code>/html/文件名.html</code> 直接访问：</p>
+<a class="btn-beautify outline" href="/html/demo.html" 
+  title="打开番茄钟演示"><i class="fas fa-external-link-alt"></i><span>打开番茄钟演示</span></a>
+
+<p>普通 Markdown 链接也可以：<a href="/html/demo.html">番茄钟演示</a></p>
 <h2 id="待办"><a href="#待办" class="headerlink" title="待办"></a>待办</h2><ul>
 <li><input checked="" disabled="" type="checkbox"> 搭好 Hexo</li>
 <li><input checked="" disabled="" type="checkbox"> 换上 bcxm 主题</li>
