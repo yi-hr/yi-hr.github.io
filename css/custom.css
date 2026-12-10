@@ -471,3 +471,94 @@ html[data-theme='dark'] #footer-wrap a {
       url('/img/cover5.png') center 30% / cover no-repeat;
   }
 }
+
+/* =========================================================
+   背景图展示方式（background_mode 配置 / 右侧 #bgmode-toggle 按钮）
+   top  = 默认，图片只在首屏顶部，其余为纯色底
+   full = 图片铺满整个页面（轻微虚化），内容浮在图上
+   两种模式之间只动 opacity，做交叉淡入淡出，避免生硬切换
+   ========================================================= */
+
+/* ---- full 模式专用底图层：整屏铺满 + 轻微虚化 ---- */
+/* 单独用 ::after 承载，才能只靠 opacity 平滑过渡 */
+#web_bg::after {
+  content: '';
+  position: absolute;
+  /* 向外扩一圈，把 blur 的边缘衰减挤到可视区之外，四边才不会发白 */
+  inset: -28px;
+  pointer-events: none;
+  background: url('/img/bg.webp') center top / cover no-repeat;
+  filter: blur(4px) saturate(1.06);
+  opacity: 0;
+  transition: opacity 0.62s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+html[data-theme='dark'] #web_bg::after {
+  background:
+    linear-gradient(180deg, rgba(8, 10, 17, 0.34) 0%, rgba(8, 10, 17, 0.58) 100%),
+    url('/img/cover5.png') center top / cover no-repeat;
+  filter: blur(4px) saturate(1.08);
+}
+body.bg-full #web_bg::after {
+  opacity: 1;
+}
+
+/* ---- 首屏图：切到 full 时淡出，画面交给虚化底图 ---- */
+#page-header.full_page::before {
+  transition: opacity 0.62s cubic-bezier(0.4, 0, 0.2, 1);
+}
+body.bg-full #page-header.full_page::before {
+  opacity: 0;
+}
+
+/* ---- full 模式下给标题垫一层柔光，保证文字可读 ---- */
+#page-header.full_page::after {
+  opacity: 0;
+  transition: opacity 0.62s cubic-bezier(0.4, 0, 0.2, 1);
+}
+html[data-theme='light'] body.bg-full #page-header.full_page::after {
+  opacity: 1;
+  background: radial-gradient(
+    ellipse 66% 60% at 50% 50%,
+    rgba(246, 243, 236, 0.44) 0%,
+    rgba(246, 243, 236, 0.14) 62%,
+    rgba(246, 243, 236, 0) 100%
+  );
+}
+html[data-theme='dark'] body.bg-full #page-header.full_page::after {
+  opacity: 1;
+  background: radial-gradient(
+    ellipse 66% 60% at 50% 50%,
+    rgba(8, 10, 17, 0.50) 0%,
+    rgba(8, 10, 17, 0.18) 62%,
+    rgba(8, 10, 17, 0) 100%
+  );
+}
+
+/* =========================================================
+   背景模式切换按钮（#rightside 里那颗方形按钮）
+   ========================================================= */
+#bgmode-toggle {
+  position: relative;
+}
+#bgmode-toggle i {
+  transition: transform .3s ease;
+}
+#bgmode-toggle:hover i {
+  transform: scale(1.12);
+}
+
+/* 铺满态：按钮高亮，明暗各一套，和页面基调对齐 */
+html[data-theme='light'] #bgmode-toggle.bgmode-on {
+  background-color: #2f2a22 !important;
+  color: #f6f3ec !important;
+}
+html[data-theme='dark'] #bgmode-toggle.bgmode-on {
+  background-color: #7c6cff !important;
+  color: #0b0d14 !important;
+}
+#bgmode-toggle.bgmode-on i {
+  transform: scale(1.06);
+}
